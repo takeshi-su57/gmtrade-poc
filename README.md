@@ -42,7 +42,7 @@ Independent checks:
 - `getProgramAccounts` finds exactly one store account (`CTDLvGGX…`), so no trades live in another store.
 - Four transactions sampled across the day, fetched from public Solana RPC: slot and event bytes match SQD exactly. (Newer Solana transactions are version 1: RPC needs `maxSupportedTransactionVersion: 1`.)
 
-**Scale.** The volume agrees with CoinGecko (about $7.1M a day), not with news reports of hundreds of millions a day. The trade ids imply about 1.4M trades since launch in March 2025. For comparison, Jupiter Perps had 688,772 trades and $9.72B in January 2026 alone: Per day, GMTrade has about 4.5× fewer trades (4,902 vs about 22,200) and about 45× less volume ($6.9M vs about $314M): its trades are much smaller.
+**Scale.** The volume agrees with CoinGecko (about $7.1M a day), not with news reports of hundreds of millions a day. The latest trade ids of the first 16 markets seen that day already add up to about 1.4M trades since launch in March 2025. Jupiter Perps had 688,772 trades and $9.72B in January 2026. Per day, GMTrade has about 4.5× fewer trades (4,902 vs about 22,200) and about 45× less volume ($6.9M vs about $314M), so its trades are much smaller.
 
 ## Running a day
 
