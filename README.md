@@ -21,28 +21,66 @@ This repo is standalone and has no dependencies beyond Node 20+. Nothing here to
 | `trade_id` | per-market counter (`Market::next_trade_id`) | upstream `programs/store/src/states/market` |
 | `TradeEvent` payload | 1,232 bytes, fixed size | live SQD sample |
 
-## Result: 2026-12-13 passed
+## Results
 
-The first full day, 2026-12-13 UTC ([report](reports/2026-12-13.json)), passed all nine checks below.
+Two full days, both passing all nine checks below, and both equal to the dollar to the volume GMX's own indexer reports (see [Reference volume](#reference-volume)).
 
-| | |
-| --- | --- |
-| Slot range | 480,798,650–481,201,026 (both boundaries proven with block headers) |
-| Store events decoded | 46,673 across 18 event types, 0 failures, every `TradeEvent` exactly 1,232 bytes |
-| Trades (`TradeEvent`) | 4,902: 2,656 increases, 2,246 decreases (896 full closes) |
-| Order kinds | 2,476 market increase, 2,011 market decrease, 180 limit increase, 81 limit decrease, 74 stop loss, 80 liquidation |
-| Traders / positions / markets | 539 / 633 / 51 |
-| Volume | $6.89M ($4.35M increase, $2.55M decrease) |
-| Stream | 1 h 45 min on the free portal, 1,219 requests, 802 HTTP 529 retries, 41 MiB raw |
+| | 2026-12-11 (Fri) | 2026-12-13 (Sun) |
+| --- | ---: | ---: |
+| Report | [2026-12-11.json](reports/2026-12-11.json) | [2026-12-13.json](reports/2026-12-13.json) |
+| Slot range | 479,993,030–480,395,572 | 480,798,650–481,201,026 |
+| Store events decoded (0 failures) | 229,185 (21 types) | 46,673 (18 types) |
+| Trades (`TradeEvent`, all 1,232 bytes) | 23,932 | 4,902 |
+| Increases / decreases / full closes | 13,094 / 10,838 / 4,355 | 2,656 / 2,246 / 896 |
+| Liquidations / stop losses | 993 / 847 | 80 / 74 |
+| Traders / positions / markets | 2,818 / 5,647 / 70 | 539 / 633 / 51 |
+| **Volume (our on-chain fetch)** | **$129,896,439** | **$6,890,226** |
+| **Volume (GMX indexer = DefiLlama)** | **$129,896,439** | **$6,890,226** |
+| Fetch time (free SQD portal) | 2 h 12 min (1,568 requests, 999 × HTTP 529) | 1 h 45 min (1,219 requests, 802 × HTTP 529) |
+| Raw day (`raw.ndjson`) | 198.2 MiB | 41.1 MiB |
+| Stored (be's `raw.ndjson.pack`) | 14.0 MiB | 3.0 MiB |
 
-Independent checks:
+Boundaries are proven with block headers on both days. Other independent checks:
 
-- No trade-id gaps in any of the 51 markets, so no trade inside the day is missing.
+- No trade-id gaps in any market, so no trade inside the day is missing.
 - Decrease volume from `TradeEvent` equals the `PositionDecreased` reports to the dollar.
 - `getProgramAccounts` finds exactly one store account (`CTDLvGGX…`), so no trades live in another store.
-- Four transactions sampled across the day, fetched from public Solana RPC: slot and event bytes match SQD exactly. (Newer Solana transactions are version 1: RPC needs `maxSupportedTransactionVersion: 1`.)
+- Four 2026-12-13 transactions sampled across the day, fetched from public Solana RPC: slot and event bytes match SQD exactly. (Newer Solana transactions are version 1: RPC needs `maxSupportedTransactionVersion: 1`.)
 
-**Scale.** The volume agrees with CoinGecko (about $7.1M a day), not with news reports of hundreds of millions a day. The latest trade ids of the first 16 markets seen that day already add up to about 1.4M trades since launch in March 2025. Jupiter Perps had 688,772 trades and $9.72B in January 2026. Per day, GMTrade has about 4.5× fewer trades (4,902 vs about 22,200) and about 45× less volume ($6.9M vs about $314M), so its trades are much smaller.
+### Reference volume
+
+DefiLlama's GMTrade volume adapter ([dexs/gmx-sol.ts](https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/gmx-sol.ts)) reads `volumeRecordDailies.tradeVolume` (1e20 USD) from GMX's Squid indexer at `https://gmx-solana-sqd.squids.live/gmx-solana-base:prod/api/graphql`. That indexer is free to query, so it is the reference for any day.
+
+Volume swings hard by day. From 2026-11-01 to 2026-12-13 it ran from $4.7M to $2.12B. Weekends are small (2026-12-12 $5.6M, 2026-12-13 $6.9M), which fits stock, forex and commodity markets being closed. The 2026-12-13 day was a Sunday, not a sign of missing data.
+
+### Size: where the bytes go (2026-12-11)
+
+SQD can filter event CPIs only by their shared 8-byte tag, so every store event comes down, not only trades. Trade data (`TradeEvent` + `OrderRemoved`) is 32% of the payload:
+
+| Event | Count | Payload |
+| --- | ---: | ---: |
+| MarketStateUpdated | 53,674 | 35.4 MiB (34%) |
+| TradeEvent | 23,932 | 28.5 MiB (28%) |
+| GtUpdated | 50,813 | 8.7 MiB (8%) |
+| OrderUpdated | 25,387 | 8.1 MiB (8%) |
+| MarketFeesUpdated | 25,374 | 7.0 MiB (7%) |
+| PositionIncreased / Decreased | 23,932 | 10.7 MiB (10%) |
+| OrderRemoved | 25,300 | 4.4 MiB (4%) |
+
+### Compared with Jupiter Perps
+
+Jupiter figures come from days our system stored (`be/.cache/jupiter-perps/days`), fetched by the fleet with the same SQD portal. Jupiter volume was recomputed from the stored packs with this repo's decoder; its trade counts equal the stored day manifests (14,819 and 24,099).
+
+| | GMTrade 12-11 (Fri) | GMTrade 12-13 (Sun) | Jupiter 11-20 (Fri, busiest stored) | Jupiter 11-27 (Fri) | Jupiter 11-20…12-01 (12 days) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trades | 23,932 | 4,902 | 24,099 | 14,819 | 9,139–24,099 |
+| Volume | $129.9M | $6.9M | $860.9M | $171.1M | |
+| Average trade | $5,428 | $1,406 | $35,722 | $11,543 | |
+| Raw day | 198.2 MiB | 41.1 MiB | 48.7 MiB | 32.4 MiB | 20.7–48.7 MiB |
+| Stored pack | 14.0 MiB | 3.0 MiB | 10.0 MiB | 6.2 MiB | 4.4–10.0 MiB |
+| Fetch time | 2 h 12 min | 1 h 45 min | 1 h 42 min | 1 h 4 min | 57–102 min |
+
+Raw sizes are uncompressed NDJSON. A GMTrade raw day is about 4× a Jupiter day for the same trade count, because GMTrade emits many more and larger events. It packs better (14×, against Jupiter's 5×), so stored size is about 1.4× Jupiter's. Fetch time is dominated by the portal's 529 throttling and grows with bytes.
 
 ## Running a day
 
