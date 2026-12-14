@@ -13,10 +13,10 @@
       "toSlotIsLast": true,
       "firstTimestamp": 1796947200,
       "lastTimestamp": 1797033599
-    },
-    "streamSeconds": 7926
+    }
   },
-  "sqd": {
+  "fetch": {
+    "seconds": 7926,
     "requests": 1568,
     "retries": {
       "http529": 999

@@ -1,0 +1,230 @@
+{
+ "programData": "CSp2sB68THdrJP6N7Au4Y5u89VJ1E1ebaqZ2soHhQvav",
+ "source": "getSignaturesForAddress(programData), all 21 succeeded, fetched 2026-12-14; transactions within 50,000 slots grouped as one upgrade",
+ "upgrades": [
+  {
+   "lastSlot": 319990392,
+   "time": "2025-02-11T17:36Z",
+   "signatures": [
+    {
+     "slot": 319978876,
+     "signature": "4is5ryMrLTPXHqFuhnZgsHdbiYZLieL8N68NbAddZouDwYxkuWekjukVe1fK5jRZjW9xkmYAfKDhRg4haXnSe8MJ",
+     "loaderInstructions": [
+      "deployWithMaxDataLen"
+     ]
+    },
+    {
+     "slot": 319990392,
+     "signature": "1i3EVBDF5X7vN4nxM4akPmow3wfzwfWJkuf7P1Xzu641sqHxzDirCMSWqqz4BoK44NousaBdWdYAeawPCbrUBQc",
+     "loaderInstructions": [
+      "setAuthority"
+     ]
+    }
+   ],
+   "upgradeSlot": 319978876
+  },
+  {
+   "lastSlot": 322370286,
+   "time": "2025-02-22T15:33Z",
+   "signatures": [
+    {
+     "slot": 322359292,
+     "signature": "5WVgat3CskX3ioK4SJtnpLski1pBfCQdvghsK757zLP9cMT267HR8unian2wb75712byBxVbtKcKEPL5VoxHy22B",
+     "loaderInstructions": [
+      "extendProgram"
+     ]
+    },
+    {
+     "slot": 322359384,
+     "signature": "3UshaxZHN1zutfb4fw1s5DWHDRQJ2quFrbT62yxd1shzUKdAVeHgyT7dapersw3UMkwfxVUR7A8SpyHqc6Y7oatc",
+     "loaderInstructions": [
+      "extendProgram"
+     ]
+    },
+    {
+     "slot": 322370286,
+     "signature": "iuTY2Hf3TYWZcmzoXqD7xdRy8L7cUatWGn2C9wEcoSVBW39gbbYf5E8PoeQo9F8FwLBCQkwiVPD1cH1sFRT7TBG",
+     "loaderInstructions": [
+      "upgrade"
+     ]
+    }
+   ],
+   "upgradeSlot": 322370286
+  },
+  {
+   "lastSlot": 325410751,
+   "time": "2025-03-08T14:11Z",
+   "signatures": [
+    {
+     "slot": 325400732,
+     "signature": "4ymikEnZdcaZRGZ8zviFqcYr9mmChBGUnAtnTG4CZDoc52FbGQ3npVkW2HsSC8EJPp8yBo72RmaXkaWid5yn1rBK",
+     "loaderInstructions": [
+      "extendProgram"
+     ]
+    },
+    {
+     "slot": 325400808,
+     "signature": "5QCuM4Q8LzCFKBm3ZbcV47HpmkDBHkALz8DRWVY8rYVUf6xYKSHygNXYjjpZdky7PjDxwDwoZoFz4rVUcB6RDyaq",
+     "loaderInstructions": [
+      "extendProgram"
+     ]
+    },
+    {
+     "slot": 325410751,
+     "signature": "3PeST5Yp316iNTJoU2rH6H6VXYtvwPA1R1Utj9EsS65xbRbb49rNTpubQwdTV7jZ593FG5DpcYg4CPpDPZNgjgih",
+     "loaderInstructions": [
+      "upgrade"
+     ]
+    }
+   ],
+   "upgradeSlot": 325410751
+  },
+  {
+   "lastSlot": 348426035,
+   "time": "2025-06-22T08:30Z",
+   "signatures": [
+    {
+     "slot": 348420132,
+     "signature": "Ari8eTG4A7iTi99mGGCq8S9zq3KeegLHQXJDorNGkr1qAnsfn1mq3jF2txHom64HuBtzw78ySxZbvBDAQxeVAZn",
+     "loaderInstructions": [
+      "extendProgram"
+     ]
+    },
+    {
+     "slot": 348420204,
+     "signature": "3ueVRGF9B3PWAUWsiWDF91k2itL1pRwHX7bB8ReouuzqQLN7f8veHRYqY1xamrLQwXe4DFnGqbVLGSY3kT2QiR1p",
+     "loaderInstructions": [
+      "extendProgram"
+     ]
+    },
+    {
+     "slot": 348426035,
+     "signature": "64P18gYyMLJ8A8ktfMipmBAZ5sRfsFMRQHc4VrT6zCgTZfxBb9gCXF3ZdanUEzTud9R2LfEte7QE9ZitVseDrJRj",
+     "loaderInstructions": [
+      "upgrade"
+     ]
+    }
+   ],
+   "upgradeSlot": 348426035
+  },
+  {
+   "lastSlot": 357991320,
+   "time": "2025-08-05T07:58Z",
+   "signatures": [
+    {
+     "slot": 357975128,
+     "signature": "C4bgju26239rWpDrDy8J2mxnfJH2iyWKdWha6KSzLLgZ2nACCmJGLMvKDvJtYRtE8PqVHXpheuL9EsBh1JW1yWZ",
+     "loaderInstructions": [
+      "extendProgram"
+     ]
+    },
+    {
+     "slot": 357975216,
+     "signature": "3nZWh25JAg2df6yCzpcx395cKB9VP1rNLKfLQ1hW8k3b31mu6AyDmbQBYYzqCVsbV9Ds96FQBqf1HWNGRkKKuy9S",
+     "loaderInstructions": [
+      "extendProgram"
+     ]
+    },
+    {
+     "slot": 357991320,
+     "signature": "2LjvumiDJHPwwndD1q85nc4HnWQe1YDnmu8N9yr1FSkZb5AeZdDQdzguVA17BTjYb3495GUKRAubiabY95L1Gr9Z",
+     "loaderInstructions": [
+      "upgrade"
+     ]
+    }
+   ],
+   "upgradeSlot": 357991320
+  },
+  {
+   "lastSlot": 360014407,
+   "time": "2025-08-14T14:13Z",
+   "signatures": [
+    {
+     "slot": 360014407,
+     "signature": "cw5o8QjPpui1FpTXSZAueRb7te2kGAbtyVEGxtVvkTkbMdPX7ixfphwvgLQfLExmNJx24J1gVsgnbrDrUAFM6eP",
+     "loaderInstructions": [
+      "upgrade"
+     ]
+    }
+   ],
+   "upgradeSlot": 360014407
+  },
+  {
+   "lastSlot": 374621553,
+   "time": "2025-10-20T12:54Z",
+   "signatures": [
+    {
+     "slot": 374621553,
+     "signature": "vEB95BvtMCuYFzXvv3TH1mcgQfx37bAo818xHN6n42ipGKPAy9tHs78X3RehWtRwEWvA8TwpCgRuD9WBgg8b7wK",
+     "loaderInstructions": [
+      "upgrade"
+     ]
+    }
+   ],
+   "upgradeSlot": 374621553
+  },
+  {
+   "lastSlot": 399522040,
+   "time": "2026-02-11T10:13Z",
+   "signatures": [
+    {
+     "slot": 399522040,
+     "signature": "2sZCPDLqS4DpaNfRwo9oGUfzGrbUDehraFNn8Uafks1DHybi58igD2BWTDtDDRNu69LDMQmGdDfycwTqydvbhB1c",
+     "loaderInstructions": [
+      "upgrade"
+     ]
+    }
+   ],
+   "upgradeSlot": 399522040
+  },
+  {
+   "lastSlot": 407413146,
+   "time": "2026-03-19T08:27Z",
+   "signatures": [
+    {
+     "slot": 407413146,
+     "signature": "2iwm9ThG1bTnye2TjGdcunnpi5GKTFRyQr42MM274JRx9GoNXnMLm3bTErsV4ZLgp4LdDS3psDzbuYBYBYh4mD7g",
+     "loaderInstructions": [
+      "upgrade"
+     ]
+    }
+   ],
+   "upgradeSlot": 407413146
+  },
+  {
+   "lastSlot": 438769784,
+   "time": "2026-08-12T07:34Z",
+   "signatures": [
+    {
+     "slot": 438769784,
+     "signature": "4uCgUJbqxgBmxc3f92qZe9oQSWsf6EFnAXi8CZBT9msvMp7yp6whehUL6T2b6nGtrDf1ZuwHNy3gDm48ckwJtZLu",
+     "loaderInstructions": [
+      "upgrade"
+     ]
+    }
+   ],
+   "upgradeSlot": 438769784
+  },
+  {
+   "lastSlot": 459556802,
+   "time": "2026-10-21T08:08Z",
+   "signatures": [
+    {
+     "slot": 459537822,
+     "signature": "4V84MtTv4ZiAPe85SV2h8dXRuifskYJBAko9QBQsPtqu6kbQ5dqyJTMhNN6L3jBBGQWocmTQSnFzavauqMgkwS9p",
+     "loaderInstructions": [
+      "extendProgram"
+     ]
+    },
+    {
+     "slot": 459556802,
+     "signature": "TBtfEHefZuMTwjhDJfKiDjyJCj874sS2XpmqzKj6oxCB1GjaRVhTph4EdYtfpa5u1661sHJkHqEhi4EPr8znvBT",
+     "loaderInstructions": [
+      "upgrade"
+     ]
+    }
+   ],
+   "upgradeSlot": 459556802
+  }
+ ]
+}

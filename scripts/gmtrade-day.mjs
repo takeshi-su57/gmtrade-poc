@@ -10,14 +10,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { IdlDecoder, base58Decode, EVENT_IX_TAG } from './idl-decoder.mjs';
+import { IdlDecoder, base58Decode } from './idl-decoder.mjs';
+import { PROGRAM, STORE, blockAt, headers, log, stats, streamRange } from './sqd.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PROGRAM = 'Gmso1uvJnLbawvw7yezdfCDcPydwW2s2iqG3w6MDucLo';
-const STORE = 'CTDLvGGXnoxvqLyTpGzdGLg9pD6JexKxKXSV8tqqo8bN';
 const IDL_FILE = 'idl/gmsol_store-54beec27.json';
-const PORTAL = 'https://portal.sqd.dev/datasets/solana-mainnet';
-const RETRY = new Set([429, 502, 503, 504, 529]);
 const USD = 10n ** 20n; // MARKET_USD_UNIT
 
 const day = process.argv[2];
@@ -30,56 +27,6 @@ const dir = path.join(ROOT, 'data', day);
 fs.mkdirSync(dir, { recursive: true });
 const rawFile = path.join(dir, 'raw.ndjson');
 const stateFile = path.join(dir, 'state.json');
-const log = (...a) => console.error(new Date().toISOString().slice(11, 19), ...a);
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const stats = { requests: 0, retries: {}, bytes: 0 };
-
-async function request(url, init, attempts = 60) {
-  for (let attempt = 0; ; attempt += 1) {
-    let res;
-    try {
-      stats.requests += 1;
-      res = await fetch(url, { ...init, signal: AbortSignal.timeout(600_000) });
-    } catch (error) {
-      if (attempt + 1 >= attempts) throw error;
-      stats.retries.network = (stats.retries.network ?? 0) + 1;
-      await sleep(Math.min(60, 2 ** (attempt + 1)) * 1000);
-      continue;
-    }
-    if (RETRY.has(res.status) && attempt + 1 < attempts) {
-      stats.retries[`http${res.status}`] = (stats.retries[`http${res.status}`] ?? 0) + 1;
-      const hint = Number(res.headers.get('retry-after'));
-      const wait = Number.isFinite(hint) && hint > 0 ? Math.min(120, hint) : Math.min(60, 2 ** (attempt + 1));
-      await res.body?.cancel();
-      await sleep(wait * 1000 * (0.5 + Math.random() / 2));
-      continue;
-    }
-    return res;
-  }
-}
-
-async function blockAt(timestamp) {
-  const res = await request(`${PORTAL}/timestamps/${timestamp}/block`);
-  if (!res.ok) throw new Error(`timestamps ${timestamp}: HTTP ${res.status} ${await res.text()}`);
-  return (await res.json()).block_number;
-}
-
-async function headers(fromBlock, toBlock) {
-  const res = await request(`${PORTAL}/finalized-stream`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      type: 'solana',
-      fromBlock,
-      toBlock,
-      includeAllBlocks: true,
-      fields: { block: { number: true, timestamp: true } },
-    }),
-  });
-  if (!res.ok) throw new Error(`headers: HTTP ${res.status} ${await res.text()}`);
-  return (await res.text()).split('\n').filter(Boolean).map((l) => JSON.parse(l).header);
-}
-
 /** fromSlot = first block with timestamp >= 00:00, toSlot = last block before next 00:00. */
 async function resolveDay() {
   const start = Date.parse(`${day}T00:00:00Z`) / 1000;
@@ -102,60 +49,17 @@ async function resolveDay() {
   return range;
 }
 
-function query(fromBlock, toBlock) {
-  return {
-    type: 'solana',
-    fromBlock,
-    toBlock,
-    fields: {
-      block: { number: true, timestamp: true, hash: true },
-      transaction: { transactionIndex: true, signatures: true, err: true },
-      instruction: {
-        programId: true,
-        accounts: true,
-        data: true,
-        transactionIndex: true,
-        instructionAddress: true,
-        isCommitted: true,
-      },
-    },
-    instructions: [
-      {
-        programId: [PROGRAM],
-        d8: [`0x${EVENT_IX_TAG.toString('hex')}`],
-        isCommitted: true,
-        transaction: true,
-      },
-    ],
-  };
-}
-
 async function stream(range) {
   const state = fs.existsSync(stateFile) ? JSON.parse(fs.readFileSync(stateFile)) : {};
-  let next = state.nextSlot ?? range.fromSlot;
   const started = Date.now();
-  while (next <= range.toSlot) {
-    const res = await request(`${PORTAL}/finalized-stream`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'accept-encoding': 'gzip' },
-      body: JSON.stringify(query(next, range.toSlot)),
-    });
-    if (res.status === 204) break;
-    if (!res.ok) throw new Error(`stream at ${next}: HTTP ${res.status} ${await res.text()}`);
-    const text = await res.text();
-    const lines = text.split('\n').filter(Boolean);
-    if (!lines.length) throw new Error(`empty batch at ${next}`);
-    const last = JSON.parse(lines.at(-1)).header.number;
-    if (last < next) throw new Error(`batch went backwards at ${next}`);
+  await streamRange(state.nextSlot ?? range.fromSlot, range.toSlot, (lines, last) => {
     // Append the batch, then move the checkpoint: a crash replays at most one batch,
     // and the decoder drops duplicate blocks.
     fs.appendFileSync(rawFile, lines.join('\n') + '\n');
-    stats.bytes += text.length;
-    next = last + 1;
-    fs.writeFileSync(stateFile, JSON.stringify({ ...range, nextSlot: next }));
-    const pct = (100 * (next - range.fromSlot)) / (range.toSlot - range.fromSlot + 1);
+    fs.writeFileSync(stateFile, JSON.stringify({ ...range, nextSlot: last + 1 }));
+    const pct = (100 * (last + 1 - range.fromSlot)) / (range.toSlot - range.fromSlot + 1);
     log(`slot ${last} ${pct.toFixed(1)}% ${(stats.bytes / 2 ** 20).toFixed(1)} MiB ${Math.round((Date.now() - started) / 1000)}s`, JSON.stringify(stats.retries));
-  }
+  });
   return { seconds: Math.round((Date.now() - started) / 1000) };
 }
 
@@ -252,7 +156,7 @@ function decode(range) {
   return { report, trades, decreased, increased };
 }
 
-function summarise(range, { report, trades, decreased }) {
+function summarise(range, fetchInfo, { report, trades, decreased }) {
   const inc = trades.filter((t) => t.isIncrease);
   const dec = trades.filter((t) => !t.isIncrease);
   const sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
@@ -283,7 +187,7 @@ function summarise(range, { report, trades, decreased }) {
     store: STORE,
     idl: IDL_FILE,
     range,
-    sqd: stats,
+    fetch: fetchInfo,
     decode: report,
     checks: {
       zeroDecodeFailures: Object.keys(report.failures).length === 0,
@@ -327,9 +231,11 @@ function summarise(range, { report, trades, decreased }) {
 
 async function main() {
   let range;
+  let fetchInfo = null;
   if (fs.existsSync(stateFile)) {
-    const { nextSlot, ...saved } = JSON.parse(fs.readFileSync(stateFile));
-    range = saved;
+    const { nextSlot, fetch: saved, ...rest } = JSON.parse(fs.readFileSync(stateFile));
+    range = rest;
+    fetchInfo = saved ?? null;
   } else if (decodeOnly) {
     throw new Error(`no ${stateFile}; stream the day first`);
   } else {
@@ -337,13 +243,18 @@ async function main() {
     fs.writeFileSync(stateFile, JSON.stringify(range));
   }
   log('range', JSON.stringify(range));
-  if (!decodeOnly) range.streamSeconds = (await stream(range)).seconds;
+  // A finished day keeps the fetch figures of the run that streamed it.
+  if (!decodeOnly && !fetchInfo) {
+    const { seconds } = await stream(range);
+    fetchInfo = { seconds, ...stats };
+    fs.writeFileSync(stateFile, JSON.stringify({ ...range, nextSlot: range.toSlot + 1, fetch: fetchInfo }));
+  }
   const decoded = decode(range);
   fs.writeFileSync(
     path.join(dir, 'trades.ndjson'),
     decoded.trades.map((t) => JSON.stringify(t, big)).join('\n') + '\n',
   );
-  const summary = summarise(range, decoded);
+  const summary = summarise(range, fetchInfo, decoded);
   fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'reports', `${day}.json`), JSON.stringify(summary, big, 2) + '\n');
   console.log(JSON.stringify({ checks: summary.checks, trades: summary.trades.count, volumeUsd: summary.volumeUsd.total }, null, 2));

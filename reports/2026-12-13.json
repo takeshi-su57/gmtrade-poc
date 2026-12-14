@@ -15,10 +15,13 @@
       "lastTimestamp": 1797206399
     }
   },
-  "sqd": {
-    "requests": 0,
-    "retries": {},
-    "bytes": 0
+  "fetch": {
+    "seconds": 6312,
+    "requests": 1219,
+    "retries": {
+      "http529": 802
+    },
+    "bytes": 43122960
   },
   "decode": {
     "events": {
