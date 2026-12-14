@@ -131,6 +131,7 @@
   },
   "volumeUsd": {
     "total": 129896439,
+    "totalRaw": "12989643852510161128983882695",
     "increase": 64487864,
     "decrease": 65408574,
     "decreaseFromPositionDecreased": 65408574,

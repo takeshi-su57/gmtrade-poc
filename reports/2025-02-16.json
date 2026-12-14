@@ -1,0 +1,154 @@
+{
+  "day": "2025-02-16",
+  "program": "Gmso1uvJnLbawvw7yezdfCDcPydwW2s2iqG3w6MDucLo",
+  "store": "CTDLvGGXnoxvqLyTpGzdGLg9pD6JexKxKXSV8tqqo8bN",
+  "idl": "idl/gmsol_store-54beec27.json",
+  "range": {
+    "fromSlot": 320920554,
+    "toSlot": 321138343,
+    "startTs": 1739664000,
+    "endTs": 1739750400,
+    "boundaries": {
+      "fromSlotIsFirst": true,
+      "toSlotIsLast": true,
+      "firstTimestamp": 1739664000,
+      "lastTimestamp": 1739750399
+    }
+  },
+  "fetch": {
+    "seconds": 4383,
+    "requests": 952,
+    "retries": {
+      "http529": 554
+    },
+    "bytes": 1807270
+  },
+  "decode": {
+    "events": {
+      "MarketStateUpdated": 416,
+      "MarketFeesUpdated": 146,
+      "DepositExecuted": 17,
+      "DepositRemoved": 17,
+      "SwapExecuted": 78,
+      "PositionDecreased": 44,
+      "TradeEvent": 98,
+      "OrderRemoved": 136,
+      "PositionIncreased": 54,
+      "WithdrawalExecuted": 3,
+      "WithdrawalRemoved": 3
+    },
+    "payloadLengths": {
+      "MarketStateUpdated:376": 261,
+      "MarketFeesUpdated:272": 146,
+      "DepositExecuted:264": 17,
+      "MarketStateUpdated:848": 41,
+      "DepositRemoved:165": 17,
+      "SwapExecuted:235": 15,
+      "PositionDecreased:461": 41,
+      "MarketStateUpdated:1093": 34,
+      "TradeEvent:1232": 98,
+      "OrderRemoved:166": 123,
+      "PositionIncreased:442": 54,
+      "MarketStateUpdated:1044": 50,
+      "WithdrawalExecuted:248": 3,
+      "MarketStateUpdated:799": 4,
+      "WithdrawalRemoved:165": 3,
+      "SwapExecuted:234": 63,
+      "MarketStateUpdated:523": 12,
+      "PositionDecreased:509": 3,
+      "OrderRemoved:170": 3,
+      "OrderRemoved:164": 10,
+      "MarketStateUpdated:946": 8,
+      "MarketStateUpdated:897": 6
+    },
+    "failures": {},
+    "failureSamples": [],
+    "blocks": 8014,
+    "duplicateBlocks": 0,
+    "outOfRange": 0,
+    "otherStore": 0,
+    "failedTxEvents": 0
+  },
+  "checks": {
+    "zeroDecodeFailures": true,
+    "noUnknownDiscriminators": true,
+    "boundariesProven": true,
+    "tradeSlotsMatchBlocks": true,
+    "tradeTimesInDay": true,
+    "singleStore": true,
+    "tradeIdsUniquePerMarket": true,
+    "noTradeIdGaps": true,
+    "decreaseVolumeMatchesReports": true
+  },
+  "trades": {
+    "count": 98,
+    "increases": 54,
+    "decreases": 44,
+    "closes": 38,
+    "longs": 62,
+    "shorts": 36,
+    "byOrderKind": {
+      "MarketDecrease": 37,
+      "MarketIncrease": 54,
+      "StopLossDecrease": 3,
+      "Liquidation": 3,
+      "LimitDecrease": 1
+    },
+    "uniqueUsers": 30,
+    "uniquePositions": 48,
+    "markets": 11,
+    "tradeIdGaps": [],
+    "firstTs": "2025-02-16T01:29:57.000Z",
+    "lastTs": "2025-02-16T23:49:01.000Z"
+  },
+  "volumeUsd": {
+    "total": 774627,
+    "totalRaw": "77462658621161444271062456",
+    "increase": 353853,
+    "decrease": 420774,
+    "decreaseFromPositionDecreased": 420774,
+    "realisedPnl": -250,
+    "topMarkets": [
+      {
+        "market": "BwN2FWixP5JyKjJNyD1YcRKN1XhgvFtnzrPrkfyb4DkW",
+        "volumeUsd": 743686
+      },
+      {
+        "market": "7RNev94wKusSmFEqo3gvv1d1zMweP6sa2LtjJjroAvym",
+        "volumeUsd": 14574
+      },
+      {
+        "market": "9JMZj2F9EEMLoJTpftpxSHeixoPZXXkbJ9qLH5vhPXWT",
+        "volumeUsd": 7755
+      },
+      {
+        "market": "5KSsaGZebQSAxZcYuzRz5JWCxoYztWYcfTcRBWLCwoMX",
+        "volumeUsd": 4572
+      },
+      {
+        "market": "8qKq3aLMRbck7Q5TiWnkDnTAUc7QZNEHQv2dTagZAT7x",
+        "volumeUsd": 2782
+      },
+      {
+        "market": "xiLDzynfr7JEoYinAEunZtdz9ubjVAqa5Ap7gJ9y43L",
+        "volumeUsd": 1049
+      },
+      {
+        "market": "Ac2FARLyGz8jdaT97tyHi1fgLFJ1dsbtQGg3YVxrk6q7",
+        "volumeUsd": 150
+      },
+      {
+        "market": "E6kfBQcdHL3fdWNaydrWViXVtQLTgpxzZicLy98ZNc5v",
+        "volumeUsd": 60
+      },
+      {
+        "market": "AC7iz89CBopxsuzoPU5drW59PB9rZJYpvqaedGxAjFeK",
+        "volumeUsd": 0
+      },
+      {
+        "market": "3pHXv5NsrxwkDdus2e1rTHoaNK9zUUnGwcwg1oeeCGzd",
+        "volumeUsd": 0
+      }
+    ]
+  }
+}

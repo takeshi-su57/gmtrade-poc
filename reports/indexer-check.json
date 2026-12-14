@@ -1,0 +1,42 @@
+{
+ "indexer": "https://gmx-solana-sqd.squids.live/gmx-solana-base:prod/api/graphql",
+ "checkedAt": "2026-12-14T17:31:58.677Z",
+ "days": [
+  {
+   "day": "2025-02-16",
+   "trades": 98,
+   "ourVolumeUsd": 774627,
+   "indexerVolumeUsd": 774626,
+   "differenceRaw": "0",
+   "exactMatch": true,
+   "allChecksPass": true
+  },
+  {
+   "day": "2025-03-14",
+   "trades": 24252,
+   "ourVolumeUsd": 1810025659,
+   "indexerVolumeUsd": 1810025659,
+   "differenceRaw": "0",
+   "exactMatch": true,
+   "allChecksPass": true
+  },
+  {
+   "day": "2026-12-11",
+   "trades": 23932,
+   "ourVolumeUsd": 129896439,
+   "indexerVolumeUsd": 129896438,
+   "differenceRaw": "0",
+   "exactMatch": true,
+   "allChecksPass": true
+  },
+  {
+   "day": "2026-12-13",
+   "trades": 4902,
+   "ourVolumeUsd": 6890226,
+   "indexerVolumeUsd": 6890226,
+   "differenceRaw": "0",
+   "exactMatch": true,
+   "allChecksPass": true
+  }
+ ]
+}

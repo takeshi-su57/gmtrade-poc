@@ -49,18 +49,34 @@ async function resolveDay() {
   return range;
 }
 
+/** Fetch figures so far: earlier runs of this day (from state.json) plus this run. */
+function fetchTotals(prior, started) {
+  const retries = { ...(prior?.retries ?? {}) };
+  for (const [k, v] of Object.entries(stats.retries)) retries[k] = (retries[k] ?? 0) + v;
+  return {
+    ...prior,
+    seconds: (prior?.seconds ?? 0) + Math.round((Date.now() - started) / 1000),
+    requests: (prior?.requests ?? 0) + stats.requests,
+    retries,
+    bytes: (prior?.bytes ?? 0) + stats.bytes,
+    runs: (prior?.runs ?? 0) + 1,
+  };
+}
+
 async function stream(range) {
   const state = fs.existsSync(stateFile) ? JSON.parse(fs.readFileSync(stateFile)) : {};
+  const prior = state.partialFetch ?? null;
   const started = Date.now();
   await streamRange(state.nextSlot ?? range.fromSlot, range.toSlot, (lines, last) => {
     // Append the batch, then move the checkpoint: a crash replays at most one batch,
     // and the decoder drops duplicate blocks.
     fs.appendFileSync(rawFile, lines.join('\n') + '\n');
-    fs.writeFileSync(stateFile, JSON.stringify({ ...range, nextSlot: last + 1 }));
+    const partialFetch = fetchTotals(prior, started);
+    fs.writeFileSync(stateFile, JSON.stringify({ ...range, nextSlot: last + 1, partialFetch }));
     const pct = (100 * (last + 1 - range.fromSlot)) / (range.toSlot - range.fromSlot + 1);
-    log(`slot ${last} ${pct.toFixed(1)}% ${(stats.bytes / 2 ** 20).toFixed(1)} MiB ${Math.round((Date.now() - started) / 1000)}s`, JSON.stringify(stats.retries));
+    log(`slot ${last} ${pct.toFixed(1)}% ${(partialFetch.bytes / 2 ** 20).toFixed(1)} MiB ${partialFetch.seconds}s`, JSON.stringify(partialFetch.retries));
   });
-  return { seconds: Math.round((Date.now() - started) / 1000) };
+  return fetchTotals(prior, started);
 }
 
 const usd = (v) => Number(v * 1_000_000n / USD) / 1e6;
@@ -141,6 +157,7 @@ function decode(range) {
         isCollateralLong: (flags & 2) !== 0,
         isIncrease: (flags & 4) !== 0,
         sizeDeltaUsd: usd(sizeDelta < 0n ? -sizeDelta : sizeDelta),
+        sizeDeltaRaw: (sizeDelta < 0n ? -sizeDelta : sizeDelta).toString(),
         sizeAfterUsd: usd(v.after.size_in_usd),
         closed: v.after.size_in_usd === 0n,
         pnlUsd: usd(v.pnl.pnl),
@@ -217,6 +234,8 @@ function summarise(range, fetchInfo, { report, trades, decreased }) {
     },
     volumeUsd: {
       total: Math.round(sum(trades, (t) => t.sizeDeltaUsd)),
+      // Exact sum of |Δ size_in_usd| in 1e20 units, as GMX's indexer records it.
+      totalRaw: trades.reduce((a, t) => a + BigInt(t.sizeDeltaRaw), 0n).toString(),
       increase: Math.round(sum(inc, (t) => t.sizeDeltaUsd)),
       decrease: Math.round(sum(dec, (t) => t.sizeDeltaUsd)),
       decreaseFromPositionDecreased: Math.round(decFromReports),
@@ -233,7 +252,7 @@ async function main() {
   let range;
   let fetchInfo = null;
   if (fs.existsSync(stateFile)) {
-    const { nextSlot, fetch: saved, ...rest } = JSON.parse(fs.readFileSync(stateFile));
+    const { nextSlot, partialFetch, fetch: saved, ...rest } = JSON.parse(fs.readFileSync(stateFile));
     range = rest;
     fetchInfo = saved ?? null;
   } else if (decodeOnly) {
@@ -245,8 +264,7 @@ async function main() {
   log('range', JSON.stringify(range));
   // A finished day keeps the fetch figures of the run that streamed it.
   if (!decodeOnly && !fetchInfo) {
-    const { seconds } = await stream(range);
-    fetchInfo = { seconds, ...stats };
+    fetchInfo = await stream(range);
     fs.writeFileSync(stateFile, JSON.stringify({ ...range, nextSlot: range.toSlot + 1, fetch: fetchInfo }));
   }
   const decoded = decode(range);
