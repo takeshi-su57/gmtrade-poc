@@ -1,0 +1,172 @@
+{
+  "day": "2026-12-13",
+  "program": "Gmso1uvJnLbawvw7yezdfCDcPydwW2s2iqG3w6MDucLo",
+  "store": "CTDLvGGXnoxvqLyTpGzdGLg9pD6JexKxKXSV8tqqo8bN",
+  "idl": "idl/gmsol_store-54beec27.json",
+  "range": {
+    "fromSlot": 480798650,
+    "toSlot": 481201026,
+    "startTs": 1797120000,
+    "endTs": 1797206400,
+    "boundaries": {
+      "fromSlotIsFirst": true,
+      "toSlotIsLast": true,
+      "firstTimestamp": 1797120000,
+      "lastTimestamp": 1797206399
+    }
+  },
+  "sqd": {
+    "requests": 0,
+    "retries": {},
+    "bytes": 0
+  },
+  "decode": {
+    "events": {
+      "GtUpdated": 9874,
+      "GtBuyback": 1,
+      "OrderUpdated": 5177,
+      "MarketFeesUpdated": 5196,
+      "PositionIncreased": 2656,
+      "MarketStateUpdated": 11087,
+      "TradeEvent": 4902,
+      "OrderRemoved": 5148,
+      "PositionDecreased": 2246,
+      "SwapExecuted": 72,
+      "DepositExecuted": 142,
+      "DepositRemoved": 136,
+      "BorrowingFeesUpdated": 15,
+      "WithdrawalExecuted": 4,
+      "WithdrawalRemoved": 3,
+      "GlvPricing": 7,
+      "GlvDepositRemoved": 6,
+      "GlvWithdrawalRemoved": 1
+    },
+    "payloadLengths": {
+      "GtUpdated:123": 1,
+      "GtBuyback:138": 1,
+      "OrderUpdated:334": 2811,
+      "MarketFeesUpdated:272": 5196,
+      "PositionIncreased:442": 2656,
+      "GtUpdated:163": 9873,
+      "MarketStateUpdated:1044": 4819,
+      "MarketStateUpdated:376": 5928,
+      "TradeEvent:1232": 4902,
+      "OrderRemoved:166": 4970,
+      "OrderUpdated:302": 2366,
+      "PositionDecreased:461": 2166,
+      "PositionDecreased:509": 59,
+      "OrderRemoved:170": 80,
+      "SwapExecuted:235": 55,
+      "MarketStateUpdated:1093": 55,
+      "MarketStateUpdated:946": 25,
+      "DepositExecuted:264": 142,
+      "MarketStateUpdated:897": 7,
+      "DepositRemoved:165": 136,
+      "OrderRemoved:167": 75,
+      "OrderRemoved:164": 20,
+      "SwapExecuted:234": 17,
+      "MarketStateUpdated:848": 71,
+      "BorrowingFeesUpdated:80": 15,
+      "MarketStateUpdated:652": 15,
+      "MarketStateUpdated:105": 94,
+      "PositionDecreased:462": 21,
+      "MarketStateUpdated:995": 3,
+      "WithdrawalExecuted:248": 4,
+      "MarketStateUpdated:799": 70,
+      "WithdrawalRemoved:165": 3,
+      "GlvPricing:122": 7,
+      "GlvDepositRemoved:197": 6,
+      "OrderRemoved:171": 3,
+      "GlvWithdrawalRemoved:197": 1
+    },
+    "failures": {},
+    "failureSamples": [],
+    "blocks": 16177,
+    "duplicateBlocks": 0,
+    "outOfRange": 0,
+    "otherStore": 0,
+    "failedTxEvents": 0
+  },
+  "checks": {
+    "zeroDecodeFailures": true,
+    "noUnknownDiscriminators": true,
+    "boundariesProven": true,
+    "tradeSlotsMatchBlocks": true,
+    "tradeTimesInDay": true,
+    "singleStore": true,
+    "tradeIdsUniquePerMarket": true,
+    "noTradeIdGaps": true,
+    "decreaseVolumeMatchesReports": true
+  },
+  "trades": {
+    "count": 4902,
+    "increases": 2656,
+    "decreases": 2246,
+    "closes": 896,
+    "longs": 2470,
+    "shorts": 2432,
+    "byOrderKind": {
+      "MarketIncrease": 2476,
+      "MarketDecrease": 2011,
+      "Liquidation": 80,
+      "LimitIncrease": 180,
+      "LimitDecrease": 81,
+      "StopLossDecrease": 74
+    },
+    "uniqueUsers": 539,
+    "uniquePositions": 633,
+    "markets": 51,
+    "tradeIdGaps": [],
+    "firstTs": "2026-12-13T00:01:10.000Z",
+    "lastTs": "2026-12-13T23:58:59.000Z"
+  },
+  "volumeUsd": {
+    "total": 6890226,
+    "increase": 4345180,
+    "decrease": 2545046,
+    "decreaseFromPositionDecreased": 2545046,
+    "realisedPnl": 5273,
+    "topMarkets": [
+      {
+        "market": "73LP1hqW5fphVvwX2HrwcHfLce1fLRvS1axH4GqVYNCp",
+        "volumeUsd": 1921451
+      },
+      {
+        "market": "Dqq58gS1TgRMDouUbdvhhzc51XXTNHG921WLxH9X2eB8",
+        "volumeUsd": 1025232
+      },
+      {
+        "market": "DAY6Qr1FKgJQFvjJAhFUZUWHzx8UbbbkRmt6G6AYswWG",
+        "volumeUsd": 748737
+      },
+      {
+        "market": "6UU9sF5fryafHDYPcmVcV7ucfnYs6iMVcvb8p7SBQgTc",
+        "volumeUsd": 388898
+      },
+      {
+        "market": "F5EW8CrjYkksMvhm8nWBNY9HepUGLLqcXiq5tRftRPX2",
+        "volumeUsd": 215737
+      },
+      {
+        "market": "BjEpsvvjca1cQ6KGaeULn6sp8hPsP7XhRvUhepPX181c",
+        "volumeUsd": 198217
+      },
+      {
+        "market": "HEdK5EakbdE2WppEKwoDT3y7jsEQnudGj8XUKLuDFgL1",
+        "volumeUsd": 184254
+      },
+      {
+        "market": "CF5KBpj9C3ZP4UnRBaaMbKghCyFGoUDVqAVfxu1ikZho",
+        "volumeUsd": 170106
+      },
+      {
+        "market": "HCEitzjS88T4x3EpZ14EkrcawbhnZdev48a2nQfwAi37",
+        "volumeUsd": 158371
+      },
+      {
+        "market": "FNCNNdBKjM2noAsEZsYbTRX2kXT1T4ig1CV2bjXTimAY",
+        "volumeUsd": 149503
+      }
+    ]
+  }
+}

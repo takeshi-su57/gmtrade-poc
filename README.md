@@ -21,6 +21,29 @@ This repo is standalone and has no dependencies beyond Node 20+. Nothing here to
 | `trade_id` | per-market counter (`Market::next_trade_id`) | upstream `programs/store/src/states/market` |
 | `TradeEvent` payload | 1,232 bytes, fixed size | live SQD sample |
 
+## Result: 2026-12-13 passed
+
+The first full day, 2026-12-13 UTC ([report](reports/2026-12-13.json)), passed all nine checks below.
+
+| | |
+| --- | --- |
+| Slot range | 480,798,650–481,201,026 (both boundaries proven with block headers) |
+| Store events decoded | 46,673 across 18 event types, 0 failures, every `TradeEvent` exactly 1,232 bytes |
+| Trades (`TradeEvent`) | 4,902: 2,656 increases, 2,246 decreases (896 full closes) |
+| Order kinds | 2,476 market increase, 2,011 market decrease, 180 limit increase, 81 limit decrease, 74 stop loss, 80 liquidation |
+| Traders / positions / markets | 539 / 633 / 51 |
+| Volume | $6.89M ($4.35M increase, $2.55M decrease) |
+| Stream | 1 h 45 min on the free portal, 1,219 requests, 802 HTTP 529 retries, 41 MiB raw |
+
+Independent checks:
+
+- No trade-id gaps in any of the 51 markets, so no trade inside the day is missing.
+- Decrease volume from `TradeEvent` equals the `PositionDecreased` reports to the dollar.
+- `getProgramAccounts` finds exactly one store account (`CTDLvGGX…`), so no trades live in another store.
+- Four transactions sampled across the day, fetched from public Solana RPC: slot and event bytes match SQD exactly. (Newer Solana transactions are version 1: RPC needs `maxSupportedTransactionVersion: 1`.)
+
+**Scale.** The volume agrees with CoinGecko (about $7.1M a day), not with news reports of hundreds of millions a day. The trade ids imply about 1.4M trades since launch in March 2025. For comparison, Jupiter Perps had 688,772 trades and $9.72B in January 2026 alone: Per day, GMTrade has about 4.5× fewer trades (4,902 vs about 22,200) and about 45× less volume ($6.9M vs about $314M): its trades are much smaller.
+
 ## Running a day
 
 ```bash
